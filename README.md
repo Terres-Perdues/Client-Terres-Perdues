@@ -12,4 +12,6 @@ Les fichiers `manifest.json`, `client-full.zip` et `client-patch.zip` sont rése
 
 [Voir la dernière version et les notes de publication](https://github.com/Terres-Perdues/Client-Terres-Perdues/releases/latest).
 
-Ce dépôt contient uniquement les versions distribuables du client.
+---
+
+**Administrateurs :** [procédure de publication automatique des mises à jour](automation/ADMIN.md).
