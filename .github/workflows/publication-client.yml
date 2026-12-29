@@ -1,0 +1,58 @@
+name: Publication automatique du client
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Tester sans publier ou reprendre une préversion existante'
+        type: choice
+        options:
+          - test
+          - publication
+        default: test
+      tag:
+        description: 'Tag de la préversion (vX.Y.Z), uniquement pour publication'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'test' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer le code de l’automatisation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Tester une compilation sans publier
+        run: python automation/publish.py --test
+
+  publication:
+    if: >-
+      github.repository == 'Terres-Perdues/Client-Terres-Perdues' &&
+      ((github.event_name == 'release' && github.event.release.prerelease == true && startsWith(github.event.release.tag_name, 'v')) ||
+       (github.event_name == 'workflow_dispatch' && inputs.mode == 'publication' && github.ref == 'refs/heads/main'))
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    concurrency:
+      group: publication-client-terres-perdues
+      cancel-in-progress: false
+    steps:
+      - name: Récupérer le code de l’automatisation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Générer, vérifier et publier la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          TRIGGER_ACTOR: ${{ github.triggering_actor }}
+        run: python automation/publish.py --tag "$env:RELEASE_TAG"
