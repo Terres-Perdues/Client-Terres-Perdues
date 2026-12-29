@@ -1,11 +1,15 @@
 # Terres Perdues — Client Windows
 
-[**Télécharger la dernière version**](https://github.com/Terres-Perdues/Client-Terres-Perdues/releases/latest)
+[**Télécharger et installer Terres Perdues — Windows**](https://github.com/Terres-Perdues/Client-Terres-Perdues/releases/latest/download/01-Installer-Terres-Perdues.exe)
 
-1. Téléchargez `Terres-Perdues-Installation-*.exe` dans la dernière version.
-2. Lancez l’installateur et choisissez si vous voulez un raccourci sur le Bureau.
-3. Ouvrez **Terres Perdues** : le lanceur vérifiera les mises à jour avant de démarrer le jeu.
+**Un seul fichier à télécharger : `01-Installer-Terres-Perdues.exe`.**
 
-Les fichiers `manifest.json`, `client-full.zip` et, le cas échéant, `client-patch.zip` sont réservés au lanceur automatique.
+1. Téléchargez et lancez cet installateur.
+2. Choisissez si vous voulez un raccourci sur le Bureau.
+3. Ouvrez **Terres Perdues** : le lanceur vérifie les mises à jour, démarre le jeu et ouvre la [page de statut](https://statut.terres-perdues.com/).
+
+Les fichiers `manifest.json`, `client-full.zip` et `client-patch.zip` sont réservés au lanceur automatique. Vous n’avez pas à les télécharger manuellement.
+
+[Voir la dernière version et les notes de publication](https://github.com/Terres-Perdues/Client-Terres-Perdues/releases/latest).
 
 Ce dépôt contient uniquement les versions distribuables du client.
