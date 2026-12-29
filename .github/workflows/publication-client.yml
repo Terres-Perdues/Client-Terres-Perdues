@@ -29,7 +29,14 @@ jobs:
       - name: Récupérer le code de l’automatisation
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          ref: refs/heads/main
           persist-credentials: false
+      - name: Vérifier le rôle de l’administrateur
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $role = gh api "repos/$env:GITHUB_REPOSITORY/collaborators/$env:GITHUB_ACTOR/permission" --jq '.permission'
+          if ($LASTEXITCODE -ne 0 -or $role -ne 'admin') { throw 'Droits administrateur non confirmés' }
       - name: Tester une compilation sans publier
         run: python automation/publish.py --test
 
@@ -49,6 +56,7 @@ jobs:
       - name: Récupérer le code de l’automatisation
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          ref: refs/heads/main
           persist-credentials: false
       - name: Générer, vérifier et publier la version
         env:
